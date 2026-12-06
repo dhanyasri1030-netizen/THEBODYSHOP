@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<!--
+  DON'T BIN IT. BRING IT BACK.  |  The Body Shop Malaysia – Return, Recycle, Repeat
+  Unofficial educational campaign prototype for SMM40403 – Creative Advertising.
+
+  FILES:  index.html (structure)  +  style.css (design)  +  script.js (behaviour)
+  Everything you may want to edit (store link, video file names, story hotspots)
+  lives in the CONFIG section at the top of script.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Don't Bin It. Bring It Back. | The Body Shop Malaysia – Campaign Prototype</title>
+  <meta name="description" content="An interactive advertising campaign prototype for The Body Shop Malaysia's Return, Recycle, Repeat initiative. Give your empties a second life.">
+  <meta name="theme-color" content="#00564B">
+  <link rel="icon" href="assets/images/logo.png">
+
+  <!-- Fonts: Montserrat ExtraBold (headlines) + Poppins (body). Needs internet; falls back to system fonts offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cinematic.css">
+
+  <!-- Adds a "js" class so scroll-reveal animations only hide content when JavaScript is running -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===================== SVG SPRITE (leaf + line icons, reused with <use>) ===================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Botanical leaf used for decoration -->
+    <symbol id="leaf" viewBox="0 0 100 160">
+      <path d="M50 3C88 38 98 100 50 157C2 100 12 38 50 3Z" fill="currentColor"/>
+      <path d="M50 24V146M50 62L30 44M50 86L72 64M50 110L28 90" fill="none" stroke="var(--vein, rgba(255,255,255,.28))" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- Line icon: empty pump bottle -->
+    <symbol id="icon-bottle" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 6h14l4 4M32 6v8"/>
+        <rect x="26" y="14" width="12" height="6" rx="1.5"/>
+        <path d="M22 26a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/>
+        <path d="M22 46h20"/>
+      </g>
+    </symbol>
+    <!-- Line icon: cleaning (droplet + sparkles) -->
+    <symbol id="icon-clean" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 14c9 11 13 17 13 23a13 13 0 0 1-26 0c0-6 4-12 13-23z"/>
+        <path d="M23 38a7 7 0 0 0 7 7"/>
+        <path d="M52 8v10M47 13h10"/>
+        <path d="M11 8v6M8 11h6"/>
+        <path d="M52 40v6M49 43h6"/>
+      </g>
+    </symbol>
+    <!-- Line icon: recycle (circular arrows + sprout) -->
+    <symbol id="icon-recycle" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 29A20 20 0 0 1 48 18"/>
+        <path d="M49 8v11H38"/>
+        <path d="M51 35A20 20 0 0 1 16 46"/>
+        <path d="M15 56V45h11"/>
+        <path d="M32 42v-9"/>
+        <path d="M32 36c-6 0-8-5-8-9 6 0 8 4 8 9zM32 38c5 0 7-4 7-8-5 0-7 3-7 8z"/>
+      </g>
+    </symbol>
+    <!-- Player icons -->
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></g></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="The Body Shop – back to top of page">
+        <img src="assets/images/logo.png" alt="The Body Shop" width="82" height="41">
+      </a>
+
+      <!-- Hamburger button (visible on small screens) -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Campaign</a></li>
+          <li><a href="#video">Interactive Video</a></li>
+          <li><a href="#stories">Instagram Stories</a></li>
+          <li><a href="#recycle">How to Recycle</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <svg class="deco leaf leaf--hero-a" aria-hidden="true"><use href="#leaf"/></svg>
+      <svg class="deco leaf leaf--hero-b" aria-hidden="true"><use href="#leaf"/></svg>
+      <svg class="deco leaf leaf--hero-c" aria-hidden="true"><use href="#leaf"/></svg>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker">RETURN. RECYCLE. REPEAT.</p>
+
+          <!-- Each line sits in a masked wrapper so it can slide up one after another -->
+          <h1 id="heroTitle" class="hero__title">
+            <span class="line"><span>DON'T BIN IT.</span></span>
+            <span class="line"><span>BRING IT BACK.</span></span>
+          </h1>
+
+          <p class="hero__tagline">Give Your Empties a Second Life.</p>
+          <p class="hero__support">Your beauty routine ends. Your packaging journey doesn't have to.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--cream" href="#video">START INTERACTIVE EXPERIENCE</a>
+            <a class="btn btn--outline-light" href="#about">EXPLORE CAMPAIGN</a>
+          </div>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="leaf-frame hero__photo">
+            <img src="assets/images/hero-products.png" width="960" height="525"
+                 alt="The Body Shop shea body butter, Himalayan charcoal mask, ginger shampoo, vitamin E cream and a hand cream tube on a cork surface beside green leaves.">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT THE CAMPAIGN ===================== -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <svg class="deco leaf leaf--about" aria-hidden="true"><use href="#leaf"/></svg>
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="aboutTitle" class="section-title">Beauty Beyond the Bottle</h2>
+          <p class="section-lead">The last drop isn't the end of the story. Once a product is used up, its packaging can have another purpose, and returning it responsibly helps reduce unnecessary waste.</p>
+        </header>
+
+        <!-- Alternating image + text rows -->
+        <div class="about-rows">
+          <article class="about-row reveal">
+            <div class="about-row__media leaf-frame" style="--ratio: 4 / 3;">
+              <img src="assets/images/product-gift-basket.jpg" width="1000" height="748" loading="lazy"
+                   alt="A Body Shop gift basket surrounded by shower cream, body butter, sugar scrub and hand cream on a green mossy set.">
+            </div>
+            <div class="about-row__text">
+              <h3>Every empty has a next chapter</h3>
+              <p>A favourite body butter, a nearly finished shampoo, a hand cream squeezed to the end. Beauty routines produce packaging, and what we do with it next is a choice.</p>
+            </div>
+          </article>
+
+          <article class="about-row about-row--flip reveal">
+            <div class="about-row__media leaf-frame leaf-frame--alt" style="--ratio: 4 / 5;">
+              <img src="assets/images/recycling-station.jpg" width="480" height="640" loading="lazy"
+                   alt="A green Return Recycle Repeat collection bin standing inside a The Body Shop store.">
+            </div>
+            <div class="about-row__text">
+              <h3>Meet Return, Recycle, Repeat</h3>
+              <p>The Body Shop's Return, Recycle, Repeat initiative invites customers to bring their empty beauty packaging back to participating stores, so it can be collected for recycling instead of ending up in the bin.</p>
+            </div>
+          </article>
+
+          <article class="about-row reveal">
+            <div class="about-row__media leaf-frame" style="--ratio: 1 / 1;">
+              <img src="assets/images/store-front.jpg" width="447" height="447" loading="lazy"
+                   alt="The front of a The Body Shop store in a Malaysian shopping mall.">
+            </div>
+            <div class="about-row__text">
+              <h3>Start at your local store</h3>
+              <p>Participation and packaging eligibility can vary by store and over time, so check with The Body Shop Malaysia before you head out with your empties.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Three visual message cards -->
+        <div class="message-cards" data-stagger>
+          <article class="message-card message-card--green reveal">
+            <svg class="message-card__icon" aria-hidden="true"><use href="#icon-bottle"/></svg>
+            <h3>Responsible Beauty</h3>
+            <p>Looking good and doing right can go together. It starts with what happens to your packaging after the last drop.</p>
+          </article>
+          <article class="message-card message-card--sage reveal">
+            <svg class="message-card__icon" aria-hidden="true"><use href="#icon-clean"/></svg>
+            <h3>Conscious Choices</h3>
+            <p>Every empty is a small decision. Bin it, or bring it back to a participating store.</p>
+          </article>
+          <article class="message-card message-card--cream reveal">
+            <svg class="message-card__icon" aria-hidden="true"><use href="#icon-recycle"/></svg>
+            <h3>A Second Life for Packaging</h3>
+            <p>Empties returned in store are collected for recycling through the Return, Recycle, Repeat initiative.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE VIDEO ===================== -->
+    <section class="section video" id="video" aria-labelledby="videoTitle">
+      <svg class="deco leaf leaf--video-a" aria-hidden="true"><use href="#leaf"/></svg>
+      <svg class="deco leaf leaf--video-b" aria-hidden="true"><use href="#leaf"/></svg>
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <h2 id="videoTitle" class="section-title">The Secret Life of an Empty Bottle</h2>
+          <p class="section-lead">One empty product. Two choices. What happens next is up to you.</p>
+        </header>
+
+        <!-- Story-stage indicator: shows where the viewer is in the journey -->
+        <ol class="stage-list" id="stageList" aria-label="Story progress">
+          <li data-stage="1"><span class="stage-list__dot"></span><span class="stage-list__label">Introduction</span></li>
+          <li data-stage="2"><span class="stage-list__dot"></span><span class="stage-list__label">Your choice</span></li>
+          <li data-stage="3"><span class="stage-list__dot"></span><span class="stage-list__label">The outcome</span></li>
+          <li data-stage="4"><span class="stage-list__dot"></span><span class="stage-list__label">How to recycle</span></li>
+          <li data-stage="5"><span class="stage-list__dot"></span><span class="stage-list__label">The ending</span></li>
+        </ol>
+
+        <!-- ===== THE ANIMATED ADVERTISEMENT PLAYER =====
+             The film is drawn live by script.js (HTML, CSS animation, SVG and canvas).
+             No video files are needed. -->
+        <div class="player reveal" id="player" tabindex="-1">
+
+          <!-- The 16:9 advertisement stage -->
+          <div class="player__media" id="playerMedia">
+            <div class="ad" id="ad">
+              <div class="ad__scenes" id="adScenes"></div>
+              <canvas class="ad__canvas" id="adCanvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <!-- Loading spinner (shown while images preload) -->
+          <div class="player__loader" id="loader" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="visually-hidden">Loading</span>
+          </div>
+
+          <!-- Big play button when paused -->
+          <button class="player__bigplay" id="bigPlay" type="button" aria-label="Play" hidden>
+            <svg aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+
+          <!-- OVERLAY 1: start screen -->
+          <div class="overlay overlay--start" id="startScreen">
+            <div class="cine-start-art" id="cineStartArt" aria-hidden="true"></div>
+            <div class="overlay__content">
+              <p class="overlay__small">An interactive animated film &middot; about 90 seconds</p>
+              <h3 class="overlay__title">The Secret Life of an Empty Bottle</h3>
+              <button class="btn btn--cream btn--lg" id="startBtn" type="button">
+                <svg class="btn__icon" aria-hidden="true"><use href="#i-play"/></svg> Start experience
+              </button>
+              <p class="overlay__note">Sound on is recommended. Sound and motion start only when you press the button.</p>
+            </div>
+          </div>
+
+          <!-- OVERLAY 2: decision screen (the film waits here until you choose) -->
+          <div class="overlay overlay--decision" id="decisionScreen" role="group" aria-labelledby="decisionQuestion" hidden>
+            <div class="overlay__content">
+              <h3 class="overlay__question" id="decisionQuestion">Your beauty product is finished. What will you do next?</h3>
+              <div id="cineDrag" class="cine-drag" aria-hidden="true"></div><p class="cine-decision-note">Drag the bottle to a destination or tap a choice.</p><div class="choice-grid">
+                <button class="choice choice--throw" id="choiceThrow" type="button">
+                  <span class="choice__tag">Option A</span>
+                  <span class="choice__label">THROW IT AWAY</span>
+                </button>
+                <button class="choice choice--return" id="choiceRecycle" type="button">
+                  <span class="choice__tag">Option B</span>
+                  <span class="choice__label">RETURN IT FOR RECYCLING</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Control bar -->
+          <div class="controls" id="controls">
+            <button class="ctrl" id="playBtn" type="button" aria-label="Play">
+              <svg class="icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+              <svg class="icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            </button>
+            <button class="ctrl" id="restartBtn" type="button" aria-label="Restart experience">
+              <svg aria-hidden="true"><use href="#i-restart"/></svg>
+            </button>
+
+            <!-- Animated progress bar (about 90 s of story, decision time excluded). Ticks mark each scene. -->
+            <div class="adbar" id="adProgress" role="progressbar" aria-label="Advertisement progress" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
+              <span class="adbar__fill" id="adBar"></span>
+              <i style="left:16.67%"></i><i style="left:38.89%"></i><i style="left:72.22%"></i>
+            </div>
+            <span class="controls__time" id="timeLabel">0:00 / 1:30</span>
+
+            <button class="ctrl" id="muteBtn" type="button" aria-label="Mute">
+              <svg class="icon-vol" aria-hidden="true"><use href="#i-volume"/></svg>
+              <svg class="icon-mute" aria-hidden="true"><use href="#i-mute"/></svg>
+            </button>
+            <input class="range range--volume" id="volume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="Volume">
+
+            <button class="ctrl" id="fsBtn" type="button" aria-label="Fullscreen">
+              <svg aria-hidden="true"><use href="#i-expand"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="player__hint">Keyboard: <kbd>Space</kbd> play/pause &middot; <kbd>M</kbd> mute &middot; <kbd>F</kbd> fullscreen &middot; <kbd>Tab</kbd> to reach the choices. On a phone, turn it sideways or use fullscreen.</p>
+        <p class="visually-hidden" id="videoStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===================== INSTAGRAM STORIES ===================== -->
+    <section class="section stories" id="stories" aria-labelledby="storiesTitle">
+      <svg class="deco leaf leaf--stories" aria-hidden="true"><use href="#leaf"/></svg>
+      <div class="container stories__grid">
+
+        <div class="stories__copy reveal">
+          <h2 id="storiesTitle" class="section-title">Discover. Choose. Act.</h2>
+          <p class="section-lead">Five stories, built for the scroll. Tap through the campaign the way your audience would on Instagram.</p>
+          <ul class="tips">
+            <li>Tap the buttons inside each story to move on.</li>
+            <li>Use the arrows below the phone, swipe, or click the phone and press the <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys.</li>
+            <li>Story 2 is a <strong>simulated individual poll</strong>. Your answer is not saved or counted, and no audience results are shown.</li>
+          </ul>
+        </div>
+
+        <div class="stories__viewer reveal">
+          <div class="phone" id="storyViewer">
+            <!-- Progress segments + story number (kept above the artwork so the Canva design stays untouched) -->
+            <div class="phone__top">
+              <div class="progress" id="storyProgress" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="phone__count" id="storyCount">Story 1 of 5</p>
+            </div>
+
+            <!-- 9:16 screen: images + hotspots are stacked here -->
+            <div class="phone__screen" id="storyScreen" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Instagram Stories carousel. Use left and right arrow keys to move between stories.">
+              <div class="story" data-story="0">
+                <img src="assets/images/story1.png" width="1080" height="1920" alt="Story 1: Don't bin it. Bring it back. Return, Recycle, Repeat. A selection of The Body Shop products. Tap to discover.">
+                <div class="story__missing" hidden>Add <code>assets/images/story1.png</code></div>
+              </div>
+              <div class="story" data-story="1">
+                <img src="assets/images/story2.png" width="1080" height="1920" alt="Story 2: What do you do with your beauty empties? Be honest, no judgement. Options: throw them away, or keep them for recycling." loading="lazy">
+                <div class="story__missing" hidden>Add <code>assets/images/story2.png</code></div>
+              </div>
+              <div class="story" data-story="2">
+                <img src="assets/images/story3.png" width="1080" height="1920" alt="Story 3: There's a better way. Return. Recycle. Repeat. A Body Shop recycling bin in store. See how it works." loading="lazy">
+                <div class="story__missing" hidden>Add <code>assets/images/story3.png</code></div>
+              </div>
+              <div class="story" data-story="3">
+                <img src="assets/images/story4.png" width="1080" height="1920" alt="Story 4: Three simple steps. One, empty. Two, clean and dry. Three, return. Ready to recycle?" loading="lazy">
+                <div class="story__missing" hidden>Add <code>assets/images/story4.png</code></div>
+              </div>
+              <div class="story" data-story="4">
+                <img src="assets/images/story5.png" width="1080" height="1920" alt="Story 5: The change starts with you. Don't bin it. Bring it back. A customer places empties in a Body Shop recycling bin. Find your nearest store." loading="lazy">
+                <div class="story__missing" hidden>Add <code>assets/images/story5.png</code></div>
+              </div>
+
+              <!-- Hotspots are generated by script.js from the STORIES config -->
+              <div class="hotspots" id="hotspots"></div>
+
+              <!-- Edge tap zones (like Instagram): left = back, right = next -->
+              <button class="tapzone tapzone--prev" id="tapPrev" type="button" tabindex="-1" aria-hidden="true"></button>
+              <button class="tapzone tapzone--next" id="tapNext" type="button" tabindex="-1" aria-hidden="true"></button>
+            </div>
+          </div>
+
+          <div class="story-nav">
+            <button class="btn btn--icon" id="storyPrev" type="button" aria-label="Previous story"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="btn btn--green btn--sm" id="storyReplay" type="button">Replay Stories</button>
+            <button class="btn btn--icon" id="storyNext" type="button" aria-label="Next story"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+
+          <!-- Poll feedback (kept outside the artwork so the Canva design is not covered) -->
+          <div class="poll-feedback" id="pollFeedback" role="status" aria-live="polite" hidden>
+            <p class="poll-feedback__text" id="pollText"></p>
+            <p class="poll-feedback__note">Simulated individual poll. Your answer is not recorded and no audience statistics are shown.</p>
+            <button class="btn btn--green btn--sm" id="pollContinue" type="button">Continue to Story 3</button>
+          </div>
+
+          <p class="visually-hidden" id="storyStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW TO RECYCLE ===================== -->
+    <section class="section recycle" id="recycle" aria-labelledby="recycleTitle">
+      <svg class="deco leaf leaf--recycle" aria-hidden="true"><use href="#leaf"/></svg>
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="section-eyebrow">Small Actions. Big Purpose.</p>
+          <h2 id="recycleTitle" class="section-title section-title--xl">3 SIMPLE STEPS</h2>
+        </header>
+
+        <ol class="steps" data-stagger>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">01</span>
+            <svg class="step__icon" aria-hidden="true"><use href="#icon-bottle"/></svg>
+            <h3>EMPTY</h3>
+            <p>Finish your beauty products and empty the remaining contents.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">02</span>
+            <svg class="step__icon" aria-hidden="true"><use href="#icon-clean"/></svg>
+            <h3>CLEAN &amp; DRY</h3>
+            <p>Make sure your packaging is clean and dry.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">03</span>
+            <svg class="step__icon" aria-hidden="true"><use href="#icon-recycle"/></svg>
+            <h3>RETURN</h3>
+            <p>Bring eligible empty packaging to a participating The Body Shop store.</p>
+          </li>
+        </ol>
+
+        <p class="recycle__note reveal">Please check current packaging eligibility and store participation with The Body Shop Malaysia before you visit.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL CALL TO ACTION ===================== -->
+    <section class="section cta" id="join" aria-labelledby="ctaTitle">
+      <svg class="deco leaf leaf--cta-a" aria-hidden="true"><use href="#leaf"/></svg>
+      <svg class="deco leaf leaf--cta-b" aria-hidden="true"><use href="#leaf"/></svg>
+      <div class="container cta__grid">
+        <div class="cta__copy reveal">
+          <h2 id="ctaTitle" class="cta__lead">THE CHANGE STARTS WITH YOU.</h2>
+          <p class="cta__campaign">DON'T BIN IT.<br>BRING IT BACK.</p>
+          <p class="cta__tagline">Give Your Empties a Second Life.</p>
+          <a class="btn btn--cream btn--lg" href="https://www.thebodyshop.com.my/" target="_blank" rel="noopener noreferrer" data-store-link>FIND YOUR NEAREST STORE</a>
+          <p class="cta__hashtag">#DontBinItBringItBack</p>
+        </div>
+        <figure class="cta__visual reveal">
+          <div class="leaf-frame leaf-frame--alt cta__photo" style="--ratio: 554 / 412;">
+            <img src="assets/images/customer-recycling.jpg" width="554" height="412" loading="lazy"
+                 alt="A customer in a green headscarf placing empty beauty bottles into a Return Recycle Repeat bin in a The Body Shop store.">
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="assets/images/logo.png" alt="The Body Shop" width="120" height="60">
+        <p class="footer__campaign">Return. Recycle. Repeat.<br>Don't Bin It. Bring It Back.</p>
+        <p class="footer__hashtag">#DontBinItBringItBack</p>
+        <button class="btn btn--outline-light btn--sm" id="backToTop" type="button">Back to Top</button>
+      </div>
+
+      <div class="footer__credits">
+        <h3>Image &amp; media credits</h3>
+        <p>The Body Shop name, logo, product photography, in-store photography, recycling station imagery and store video footage belong to The Body Shop and their respective owners. They are used here only to illustrate an educational prototype.</p>
+        <p>The five Instagram Story designs were created by the student in Canva using the supplied brand imagery.</p>
+        <!-- EDIT ME: add exact sources (page URL, photographer or account) for each image you submit -->
+        <p class="footer__edit">Add exact source links for each image and video here before submission.</p>
+      </div>
+
+      <div class="footer__disclaimer">
+        <h3>Academic disclaimer</h3>
+        <p>This website is an unofficial educational campaign prototype created for SMM40403 – Creative Advertising. It is not an official website of The Body Shop.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cinematic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

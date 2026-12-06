@@ -1,0 +1,2 @@
+# AI usage disclosure
+The upgraded SVG illustrations, animation code, narration text and integration code were generated with ChatGPT. The supplied baseline website was previously AI-assisted. The five Canva Story assets were supplied by the student and preserved unchanged; their underlying asset provenance must be documented by the student. The student must verify the assignment's AI visual-content limit with the lecturer; no compliance percentage has been established.

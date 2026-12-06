@@ -1,0 +1,3 @@
+# Verification
+Passed: Node JavaScript syntax checks; ZIP integrity; original asset preservation (byte comparison); local HTML asset references.
+Not verified: live browser rendering, drag/drop, speech playback, mobile layout, fullscreen, real-time duration and all runtime controls. Chromium navigation to local files and localhost was blocked by administrator policy. Test both branches in VS Code Live Server before publishing. Speech availability and timing depend on browser voices. Store locator and recycling preparation requirements are not independently verified. Existing image credits require completion.
